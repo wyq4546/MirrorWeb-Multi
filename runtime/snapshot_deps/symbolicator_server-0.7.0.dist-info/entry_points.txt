@@ -1,0 +1,2 @@
+[console_scripts]
+symbolicator = symbolicator_server.__main__:main

@@ -1,0 +1,13 @@
+bytestruct-0.3.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4
+bytestruct-0.3.0.dist-info/METADATA,sha256=f_qyHc9DviAtdjEH-2uT6w33JxCIKZpVsMXLoVlmEVs,6789
+bytestruct-0.3.0.dist-info/RECORD,,
+bytestruct-0.3.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91
+bytestruct-0.3.0.dist-info/licenses/LICENSE,sha256=yLCk8rOuuGsdobWBq_7cZBbX5LgGqK7cwF081kL9AzU,1065
+bytestruct-0.3.0.dist-info/top_level.txt,sha256=gL5C-47ufgKufV9GErsJQXU56mozZOK64PBoCFjxHeQ,11
+bytestruct/__init__.py,sha256=AQsCQI6Ts1Cvts09g1pR3dYjWoAmOWJfqv8QHNI0Elc,61720
+bytestruct/__pycache__/__init__.cpython-313.pyc,,
+bytestruct/__pycache__/_version.cpython-313.pyc,,
+bytestruct/__pycache__/exceptions.cpython-313.pyc,,
+bytestruct/_version.py,sha256=GkT2NZ3kXdSqwd0SC-Dv6tfKkhHOsdnjDzVdoUSfUJA,528
+bytestruct/exceptions.py,sha256=UYbokbTa2GuwJr08_u1xvF_SpOKUzi33RDaDDuAGves,3492
+bytestruct/py.typed,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0

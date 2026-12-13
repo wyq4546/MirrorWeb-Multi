@@ -1,0 +1,2 @@
+/runtime/** -text
+*.bat text eol=crlf

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirrorWeb · 设备墙</title>
+<link rel="stylesheet" href="/wall.css?v=recover2">
+<header>
+  <i>MW</i><b>MirrorWeb</b><span id="net">正在连接</span>
+  <a href="/single.html">单机与 AirPlay ↗</a>
+</header>
+<main>
+  <aside>
+    <section><h1>设备列表</h1><button id="scan">刷新设备</button></section>
+    <section class="summary">
+      <label><input type="checkbox" id="all">全选</label>
+      <span id="stats"></span>
+    </section>
+    <div id="devices"></div>
+    <nav>
+      <section><b>批量操作</b><label><input type="checkbox" id="sync">同步控制</label></section>
+      <button id="start" class="primary">开始投屏</button>
+      <button id="stop">停止投屏</button>
+      <button id="control">开启反控</button>
+    </nav>
+  </aside>
+  <div class="viewer">
+    <div id="empty"><h2>等待 iPhone 接入</h2>用 USB 连接手机，解锁并信任此电脑，再点击「刷新设备」。</div>
+    <div id="grid"></div>
+    <section class="actions">
+      <strong id="target"></strong>
+      <button data-key="home">主屏幕</button>
+      <button data-key="volumeDown">音量 −</button>
+      <button data-key="volumeUp">音量 +</button>
+      <input id="text" placeholder="发送文字" aria-label="发送文字"><button id="paste">发送</button>
+      <select id="quality" aria-label="投屏画质">
+        <option value="1440,60,90" selected>超清 · 60 FPS</option>
+        <option value="4096,60,95">原画优先 · 60 FPS</option>
+        <option value="800,60,70">流畅 · 60 FPS</option>
+        <option value="800,18,70">均衡 · 18 FPS</option>
+        <option value="560,12,60">省流 · 12 FPS</option>
+        <option value="1280,30,78">高清 · 30 FPS</option>
+      </select>
+    </section>
+    <div id="notice" role="status"></div>
+  </div>
+</main>
+<template id="row">
+  <section class="device">
+    <input type="checkbox" aria-label="加入批量操作">
+    <button class="choose"><b></b><small></small></button>
+    <button class="rename">改名</button>
+  </section>
+</template>
+<template id="card">
+  <article>
+    <section class="toolbar">
+      <b></b><small></small><em></em><small class="fps"></small>
+      <button class="play primary">投屏</button><button class="bridge">反控</button>
+      <select class="route" aria-label="声音输出" title="打开相机或相册时建议使用手机出声">
+        <option value="phone">手机出声 · 流畅优先</option>
+        <option value="pc">电脑出声</option>
+      </select>
+      <button class="sound">静音</button>
+      <button class="recover" hidden>重新取流</button>
+      <button class="shot">截图</button><button class="zoom" title="切换放大" aria-label="切换放大">⛶</button>
+    </section>
+    <div class="screen"><span>点击「投屏」查看设备画面</span><canvas hidden tabindex="0"></canvas></div>
+    <div class="bridgeInfo" role="status"></div>
+    <div class="audioInfo" role="status"></div>
+    <div class="error" role="status"></div>
+  </article>
+</template>
+<dialog id="renameDialog" aria-labelledby="renameTitle">
+  <form id="renameForm">
+    <h2 id="renameTitle">修改设备名称</h2>
+    <input id="alias" aria-label="设备名称" maxlength="48" autocomplete="off" autofocus>
+    <p>别名保存在当前浏览器。留空保存可恢复原名。</p>
+    <p id="renameError" role="alert"></p>
+    <section>
+      <button type="button" id="cancelRename">取消</button>
+      <button type="submit" class="primary">保存</button>
+    </section>
+  </form>
+</dialog>
+<script src="/keymap.js"></script><script src="/wall.js?v=audio3"></script>
+</html>

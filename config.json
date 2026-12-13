@@ -1,0 +1,37 @@
+{
+  "runtime": {
+    "root": "./runtime",
+    "coreDll": "iPhoneMirror.Core.dll",
+    "wirelessHost": "Wireless/iPhoneMirror.WirelessHost.exe",
+    "bridgeExe": "tools/iUsbBridge.exe",
+    "bridgeManifest": "tools/iUsbBridge.runtime.json",
+    "ddiDir": "tools/ddi",
+    "driverManager": "iPhoneMirror.Driver.exe"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8766,
+    "openBrowser": true
+  },
+  "video": {
+    "usbCompatibility": true,
+    "maxLongEdge": 1280,
+    "maxFps": 30,
+    "jpegQuality": 78
+  },
+  "audio": {
+    "browser": true,
+    "localWindowsPlayback": false
+  },
+  "airplay": {
+    "name": "MirrorWeb",
+    "raopPort": 5001,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60
+  },
+  "control": {
+    "rateHz": 120,
+    "mode": "usb"
+  }
+}

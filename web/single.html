@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirrorWeb</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MirrorWeb</div>
+  <div class="chips">
+    <span class="chip" id="chip-ws" data-tone="bad">未连接</span>
+    <span class="chip" id="chip-session" data-tone="idle">未投屏</span>
+    <span class="chip" id="chip-bridge" data-tone="idle">反控未启动</span>
+    <span class="chip" id="chip-airplay" data-tone="idle">AirPlay 关闭</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="stats" id="stats">—</div>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel">
+    <section class="card">
+      <h2>设备</h2>
+      <div class="row">
+        <button id="btn-refresh" class="btn">刷新</button>
+        <button id="btn-refresh-meta" class="btn ghost" title="重新读取 Lockdown 元数据">深度刷新</button>
+      </div>
+      <ul class="devices" id="devices"></ul>
+      <p class="hint" id="device-hint">用数据线连接并解锁 iPhone，选择“信任此电脑”。</p>
+    </section>
+
+    <section class="card">
+      <button id="btn-toggle" class="btn primary block" disabled>开始投屏</button>
+    </section>
+
+    <section class="card">
+      <h2>AirPlay 接收端</h2>
+      <div class="grid">
+        <label>名称 <input id="opt-air-name" type="text" value="MirrorWeb"></label>
+        <label>RAOP 端口 <input id="opt-air-port" type="number" min="1024" max="65535" value="5001"></label>
+      </div>
+      <div class="row">
+        <button id="btn-air-start" class="btn">启动接收端</button>
+        <button id="btn-air-stop" class="btn" disabled>停止</button>
+      </div>
+      <p class="hint">手机与电脑在同一局域网，控制中心 → 屏幕镜像 → 选择上面的名称。</p>
+    </section>
+
+    <section class="card">
+      <h2>反向控制</h2>
+      <div class="grid">
+        <label>方式
+          <select id="opt-ctl-mode">
+            <option value="usb" selected>USB</option>
+            <option value="wireless">无线</option>
+          </select>
+        </label>
+        <label class="check"><input id="opt-ctl-touch" type="checkbox" checked> 画面触控</label>
+        <label class="check"><input id="opt-ctl-keys" type="checkbox" checked> 键盘转发</label>
+      </div>
+      <div class="row">
+        <button id="btn-ctl-start" class="btn">启动反控</button>
+        <button id="btn-ctl-stop" class="btn" disabled>停止</button>
+      </div>
+      <div class="row">
+        <input id="opt-paste" type="text" placeholder="要粘贴到手机的文本">
+        <button id="btn-paste" class="btn ghost" disabled>粘贴</button>
+      </div>
+      <div class="row">
+        <button id="btn-read-clip" class="btn ghost" disabled>读取手机剪贴板</button>
+        <span class="hint inline" id="clipboard">—</span>
+      </div>
+      <p class="hint">需要 iOS / iPadOS 17.4+、开发者模式与开发者镜像。先投屏再启动反控，反控会接管 USBMux 接口。</p>
+    </section>
+
+    <section class="card">
+      <h2>环境</h2>
+      <dl class="env" id="env"></dl>
+      <div class="row">
+        <button id="btn-env" class="btn ghost">重新检测</button>
+        <button id="btn-driver" class="btn ghost" title="打开 iPhoneMirror 驱动管理器">打开驱动管理器</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>日志</h2>
+      <div class="log" id="log"></div>
+    </section>
+  </aside>
+
+  <section class="stage" id="stage" tabindex="0">
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="screen" width="9" height="19"></canvas>
+      <div class="placeholder" id="placeholder">选择设备后点击“开始投屏”</div>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <button class="btn ghost" data-button="home">主屏幕</button>
+      <button class="btn ghost" data-button="lock">锁屏</button>
+      <button class="btn ghost" data-button="volumeUp">音量 +</button>
+      <button class="btn ghost" data-button="volumeDown">音量 −</button>
+      <button class="btn ghost" data-button="siri">Siri</button>
+      <button class="btn ghost" id="btn-mute">静音</button>
+      <span class="toolbar-gap"></span>
+      <button class="btn ghost" id="btn-shot" disabled>截图</button>
+      <button class="btn ghost" id="btn-full">全屏</button>
+    </div>
+  </section>
+</main>
+
+<script src="/keymap.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
